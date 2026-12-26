@@ -1,0 +1,30 @@
+name: Build lana-build release
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec next build --webpack
+      - run: |
+          SERVER_JS=$(find .next/standalone -maxdepth 4 -name "server.js" | head -n 1)
+          APP_ROOT=$(dirname "$SERVER_JS")
+          mkdir -p "$APP_ROOT/.next/static"
+          cp -a .next/static/. "$APP_ROOT/.next/static/"
+          [ -d public ] && cp -a public "$APP_ROOT/public"
+          [ -d .v0-cms ] && cp -a .v0-cms "$APP_ROOT/.v0-cms"
+          tar -C "$APP_ROOT" -czf lana-build-release.tar.gz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lana-build-release
+          path: lana-build-release.tar.gz
