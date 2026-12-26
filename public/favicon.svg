@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280">
+  <defs>
+    <filter id="transparent-white" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 3" />
+    </filter>
+    <clipPath id="sphere"><circle cx="640" cy="640" r="620" /></clipPath>
+  </defs>
+  <g clip-path="url(#sphere)" filter="url(#transparent-white)">
+    <image href="/images/lana-logo.webp" x="0" y="-320" width="1280" height="1920" preserveAspectRatio="xMidYMid slice" />
+  </g>
+</svg>
